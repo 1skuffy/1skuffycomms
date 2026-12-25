@@ -1,271 +1,451 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>1skuffy commissions</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light">
+    <title>Price List</title>
+
     <style>
-html {
-    min-height: 100%;
-    color-scheme: only light;
-}
+        :root {
+            color-scheme: only light;
+            forced-color-adjust: none;
+        }
 
-body {
-    color-scheme: only light;
-    forced-color-adjust: none;
-    margin: 0;
-    min-height: 100vh;
-    background-image:
-        linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
-        url("bgmainn.png");
-    background-repeat: no-repeat;
-    background-position: center top;
-    background-size: cover;
-}
+        * {
+            box-sizing: border-box;
+        }
 
-.message {
-    z-index: 1;
-    position: fixed;
-    top: 30px;
-    left: 20px;
-    display: flex;
-    width: 20%;
-}
+        html,
+        body {
+            color-scheme: only light;
+            forced-color-adjust: none;
+            background-color: white;
+            color: black;
+        }
 
-.cloud {
-    z-index: 2;
-    flex-direction: column;
-    position: relative;
-    background-color: rgb(255, 255, 255);
-    color: rgb(0, 0, 0);
-    padding: 20px;
-    border-radius: 30px;
-    justify-content: center;
-    align-items: center;
-}
+        body {
+            display: flow-root;
+            margin: 0;
+            background-image:
+                linear-gradient(
+                    to bottom,
+                    rgba(255, 255, 255, 0.15) 0%,
+                    rgba(0, 0, 0, 0.45) 100%
+                ),
+                url("pricelistbg.png");
+            background-position: center top;
+            background-repeat: repeat-y;
+            background-size: 100% auto;
+            background-attachment: scroll;
+            background-color: rgba(0, 0, 0, 0.3);
+            background-blend-mode: darken;
+        }
 
-.cloud::before {
-    z-index: -1;
-    content: "";
-    position: absolute;
-    background-color: rgb(255, 255, 255);
-    height: 40px;
-    width: 30px;
-    top: -15px;
-    left: 15px;
-    border-left: 2px solid rgb(255, 255, 255);
-    border-top: 2px solid rgb(255, 255, 255);
-    transform: skew(40deg) rotate(40deg);
-}
+        .snow {
+            position: fixed;
+            top: 0;
+            width: calc((100vw - 350px) / 2);
+            height: 100vh;
+            pointer-events: none;
+            z-index: 5;
+            overflow: hidden;
+        }
 
-.clouditem {
-    color: rgb(0, 0, 0);
-    font-size: 17px;
-}
+        .snow-left {
+            left: 0;
+        }
 
-.skuffy {
-    font-style: normal;
-    font-weight: 600;
-    text-decoration: underline;
-}
+        .snow-right {
+            right: 0;
+        }
 
-.normalcat {
-    content: url("44793efdb7b1676d.png");
-    border-radius: 50%;
-    height: 100%;
-    width: 40%;
-    margin-top: 30px;
-    margin-bottom: 20px;
-    transition: transform 0.1s;
-    border: 1px solid;
-}
+        .snowflake {
+            position: absolute;
+            top: -30px;
+            color: white;
+            -webkit-text-fill-color: white;
+            opacity: 0.85;
+            font-size: 22px;
+            animation: snowfall linear infinite;
+        }
 
-.normalcat:active {
-    transform: scale(1.2);
-    content: url("scream.png");
-}
+        @keyframes snowfall {
+            0% {
+                transform: translateY(-30px) rotate(0deg);
+            }
 
-.header {
-    z-index: 0;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center, middle;
-    width: clamp(250px, 40vw, 350px);
-    box-sizing: border-box;
-    margin: 100px auto;
-    padding: 30px;
-    background-color: rgba(255, 255, 255, 0.9);
-    border-radius: 15px;
-    position: fixed;
-    left: 50%;
-    transform: translateX(-50%);
-}
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
 
-hr {
-    border-color: black;
-}
+        h1 {
+            background-color: rgb(189, 189, 189);
+            color: black;
+            padding: 10px;
+            border-radius: 10px;
+            margin: 20px auto;
+            width: calc(40% - 80px);
+            max-width: 1120px;
+            text-align: center;
+            font-size: 38px;
+            font-style: normal;
+            border: 1px solid black;
+            box-shadow: 5px 5px 2px 1px rgb(7, 3, 3, 0.7);
+        }
 
-p {
-    font-style: italic;
-}
+        h2 {
+            text-align: center;
+        }
 
-.status {
-    font-size: 24px;
-    line-height: 35px;
-}
+        #starttext {
+            line-height: 45px;
+            padding-top: 0px;
+            padding-bottom: 0px;
+            background-color: white;
+            border: 13px solid rgb(180, 180, 180);
+        }
 
-#open {
-    margin-left: 7px;
-    color: rgb(49, 0, 0);
-    border: 2px solid rgb(119, 0, 0);
-    background-color: rgb(212, 32, 32);
-    padding: 5px;
-    font-weight: 600;
-    box-shadow: 0px 0px 5px 3px rgba(255, 255, 255, 0.3);
-}
+        .all {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding: 0 20px 30px;
+        }
 
-button {
-    background-color: rgb(0, 0, 0);
-    color: white;
-    border: none;
-    padding: 10px;
-    border-radius: 20px;
-    cursor: pointer;
-    transition: opacity 0.4s, padding 0.2s;
-    box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.2);
-    margin-top: 40px;
-    margin-bottom: 30px;
-    scale: 1.3;
-}
+        .otherpart,
+        .fullpart {
+            width: 100%;
+            max-width: 1200px;
+            padding: 20px;
+            border: 1px solid rgb(85, 85, 85);
+            background-color: rgba(255, 255, 255, 0.9);
+            font-size: 20px;
+            box-shadow: 5px 5px 2px 1px rgb(7, 3, 3, 0.3);
+            border-radius: 20px;
+        }
 
-button:hover {
-    opacity: 0.6;
-    padding-left: 15px;
-    padding-right: 15px;
-}
+        .fullpart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
 
-button:active {
-    opacity: 0.3;
-}
+        .textpart {
+            width: fit-content;
+            max-width: 100%;
+            min-width: 0;
+            margin: 0 auto;
+            padding: 10px 30px;
+            text-align: center;
+            border: 1px solid rgb(192, 192, 192);
+            background-color: white;
+            box-shadow: 0px 0px 4px 2px rgb(7, 3, 3, 0.2);
+        }
 
-.tos {
-    margin-left: 20%;
-}
+        .textpart ul {
+            display: inline-block;
+            text-align: left;
+            padding-left: 25px;
+            margin: 0 auto;
+            line-height: 35px;
+        }
 
-.contact {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 20px;
-    position: absolute;
-    right: -80px;
-    top: 50%;
-    transform: translateY(-50%);
-}
+        .name {
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 25px;
+            text-align: center;
+        }
 
-.web {
-    object-fit: contain;
-    width: 45px;
-    height: 45px;
-    border-radius: 40%;
-    cursor: pointer;
-    transition: all 0.1s;
-    box-shadow: 0px 0px 1px 5px rgba(255, 255, 255, 0.7);
-}
+        .custom-price {
+            font-size: 30px;
+            font-weight: 600;
+            text-align: center;
+            margin: 0 0 10px;
+        }
 
-.web:hover {
-    transform: scale(1.2);
-}
+        .price {
+            font-size: 22px;
+            font-weight: 600;
+        }
 
-.snow {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100vh;
-    pointer-events: none;
-    z-index: 5;
-    overflow: hidden;
-}
+        .discounted-price {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 8px;
+            white-space: nowrap;
+        }
 
-.snowflake {
-    position: absolute;
-    top: -30px;
-    color: white;
-    -webkit-text-fill-color: white;
-    opacity: 0.85;
-    font-size: 22px;
-    animation: snowfall linear infinite;
-}
+        .old-price {
+            color: #555;
+            text-decoration: line-through;
+            text-decoration-thickness: 1.5px;
+        }
 
-@keyframes snowfall {
-    0% {
-        transform: translateY(-30px) rotate(0deg);
-    }
-    100% {
-        transform: translateY(110vh) rotate(360deg);
-    }
-}
+        .new-price {
+            color: #a32626;
+            font-size: 1.12em;
+            font-weight: 700;
+        }
 
-@media (max-width: 600px) {
-    body {
-        background-size: auto 100vh;
-        background-position: center top;
-    }
+        #reftext .price {
+            font-size: inherit;
+            font-weight: 600;
+        }
 
-    .header {
-        position: relative;
-        left: auto;
-        transform: none;
-        width: 90%;
-        max-width: 350px;
-        margin: 100px auto 30px;
-        padding: 20px 10px;
-    }
+        .fullpart > hr {
+            width: 80%;
+            align-self: stretch;
+        }
 
-    .message {
-        position: relative;
-        top: auto;
-        left: auto;
-        width: 85%;
-        margin: 20px auto;
-    }
+        .custom-info {
+            text-align: center;
+            line-height: 1.5;
+        }
 
-    .cloud {
-        padding: 15px;
-    }
+        .custom-info ul {
+            display: table;
+            text-align: left;
+            padding-left: 25px;
+            margin: 5px auto 0;
+            line-height: 35px;
+        }
 
-    .normalcat {
-        width: 40%;
-    }
+        .custom-note {
+            max-width: 750px;
+            width: 100%;
+            margin: 5px auto 10px;
+            text-align: center;
+            line-height: 1.5;
+        }
 
-    .status {
-        font-size: 19px;
-        line-height: 30px;
-    }
+        .artgallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 12px;
+            width: 100%;
+            margin: 15px 0 20px;
+        }
 
-    .contact {
-        position: static;
-        transform: none;
-        flex-direction: row;
-        justify-content: center;
-        margin-top: 25px;
-    }
+        .artpiece {
+            flex: 0 0 auto;
+            width: fit-content;
+            max-width: 600px;
+            margin: 0;
+            border: 1px solid rgb(214, 213, 213);
+        }
 
-    .web {
-        width: 35px;
-        height: 35px;
-    }
+        img {
+            display: block;
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: 400px;
+            object-fit: contain;
+        }
 
-    .tos {
-        margin-left: 5px;
-    }
+        .image {
+            cursor: pointer;
+        }
 
-    .snowflake {
-        font-size: 16px;
-    }
-}
+        #refsheet {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+            grid-template-areas: "text image";
+            align-items: start;
+            gap: 20px;
+        }
+
+        #reftext {
+            grid-area: text;
+            min-width: 0;
+            background-color: white;
+            border: 1px solid rgb(192, 192, 192);
+            padding: 9px;
+            box-shadow: 0px 0px 4px 2px rgb(7, 3, 3, 0.2);
+        }
+
+        #refsheet .artgallery {
+            grid-area: image;
+            min-width: 0;
+            width: 100%;
+            margin: 0;
+        }
+
+        #refsheet .artpiece {
+            max-width: 100%;
+        }
+
+        button {
+            background-color: black;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: opacity 0.3s;
+            scale: 1.3;
+        }
+
+        button:hover {
+            opacity: 0.6;
+        }
+
+        button:active {
+            opacity: 0.3;
+        }
+
+        .homepage {
+            margin: 10px 0 20px;
+        }
+
+        .main {
+            position: fixed;
+            top: 60px;
+            left: max(10px, calc((100vw - 1300px) / 2 - 60px));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            transition: opacity 0.1s ease;
+        }
+
+        .main::before {
+            content: "";
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-left: 3px solid white;
+            border-bottom: 3px solid white;
+            transform: rotate(45deg);
+            left: 7px;
+            margin-left: 5px;
+        }
+
+        .main::after {
+            content: "";
+            position: absolute;
+            width: 17px;
+            height: 3px;
+            background-color: white;
+            left: 13px;
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: 50px;
+            background-color: rgba(0, 0, 0, 0.9);
+        }
+
+        .lightbox img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .close-lightbox {
+            position: absolute;
+            top: 50px;
+            right: 50px;
+            width: 25px;
+            height: 25px;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 30px;
+            background: rgb(112, 112, 112);
+            border: 1px solid white;
+            border-radius: 50%;
+        }
+
+        @media (max-width: 800px) {
+            #refsheet {
+                grid-template-columns: minmax(0, 1fr);
+                grid-template-areas:
+                    "text"
+                    "image";
+            }
+        }
+
+        @media (max-width: 500px) {
+            .all {
+                padding-left: 10px;
+                padding-right: 10px;
+            }
+
+            .fullpart {
+                padding: 10px;
+            }
+
+            .otherpart {
+                padding: 12px;
+            }
+
+            .artgallery {
+                gap: 6px;
+            }
+
+            h1 {
+                font-size: 30px;
+                width: calc(100% - 30px);
+            }
+
+            .lightbox {
+                padding: 15px;
+            }
+
+            .close-lightbox {
+                top: 20px;
+                right: 20px;
+            }
+
+            .textpart {
+                padding: 10px 15px;
+            }
+
+            .custom-price {
+                font-size: 28px;
+            }
+
+            .snow {
+                width: 2.5%;
+            }
+
+            .snowflake {
+                font-size: 16px;
+                animation-name: snowfall-mobile;
+            }
+
+            .snowflake:nth-child(n+4) {
+                display: none;
+            }
+
+            @keyframes snowfall-mobile {
+                from {
+                    transform: translateY(-30px);
+                }
+
+                to {
+                    transform: translateY(110vh);
+                }
+            }
+        }
     </style>
 </head>
 
@@ -280,37 +460,263 @@ button:active {
         <span class="snowflake" style="left:10%; animation-duration:16s; animation-delay:5s;">❅</span>
     </div>
 
-    <div class="message">
-        <div class="cloud">
-            <div class="clouditem">
-                <p class="basic">To order art or contact me, message me on Discord (Username: <span class="skuffy">1skuffy</span>).. or DeviantArt!</p>
+    <div class="snow snow-right">
+        <span class="snowflake" style="left:20%; animation-duration:13s; animation-delay:1s;">❅</span>
+        <span class="snowflake" style="left:70%; animation-duration:11s; animation-delay:4s;">❄</span>
+        <span class="snowflake" style="left:40%; animation-duration:15s; animation-delay:7s;">❅</span>
+        <span class="snowflake" style="left:85%; animation-duration:12s; animation-delay:2s;">❄</span>
+        <span class="snowflake" style="left:55%; animation-duration:14s; animation-delay:9s;">❅</span>
+        <span class="snowflake" style="left:10%; animation-duration:16s; animation-delay:6s;">❄</span>
+    </div>
+
+    <h1>PRICE LIST</h1>
+
+    <div class="all">
+
+        <div class="otherpart" id="starttext">
+            <p>
+                <b>></b> <b>Payment is done via paypal or ko-fi</b><br>
+                <b>></b> Simple backgrounds(pattern, gradient...) are free, environmental and more complex backgrounds may add <span class="price">$5-$40</span> depending on complexity<br>
+                <b>></b> Complicated designs may add a fee<br>
+                <b>></b> Additional characters can be reduced in price if they're further from the camera and less important <br>
+            </p>
+        </div>
+
+        <div class="fullpart">
+
+            <div class="textpart">
+                <div class="name">Lineless (rendered):
+                    <hr>
+                </div>
+
+                <ul>
+                    <li>Bust <span class="discounted-price"><span class="old-price">$35</span><span class="new-price">$25</span></span></li>
+                    <li>Halfbody <span class="discounted-price"><span class="old-price">$55</span><span class="new-price">$40</span></span></li>
+                    <li>Fullbody <span class="discounted-price"><span class="old-price">$70</span><span class="new-price">$56</span></span></li>
+                </ul>
+            </div>
+
+            <div class="artgallery">
+                <div class="artpiece">
+                    <img class="image" src="blaiddd.webp" alt="Lineless commission example" loading="lazy" decoding="async">
+                </div>
+                <div class="artpiece">
+                    <img class="image" src="hazel.webp" alt="Lineless commission example" loading="lazy" decoding="async">
+                </div>
+                <div class="artpiece">
+                    <img class="image" src="dog.webp" alt="Lineless commission example" loading="lazy" decoding="async">
+                </div>
+                <div class="artpiece">
+                    <img class="image" src="cat.webp" alt="Lineless commission example" loading="lazy" decoding="async">
+                </div>
+                <div class="artpiece">
+                    <img class="image" src="grian.webp" alt="Lineless commission example" loading="lazy" decoding="async">
+                </div>
+            </div>
+
+        </div>
+
+        <div class="fullpart">
+
+            <div class="textpart">
+                <div class="name">Lineart; shaded:
+                    <hr>
+                </div>
+                <ul>
+                    <li>Bust <span class="discounted-price"><span class="old-price">$20</span><span class="new-price">$16</span></span></li>
+                    <li>Halfbody <span class="discounted-price"><span class="old-price">$30</span><span class="new-price">$23</span></span></li>
+                    <li>Fullbody <span class="discounted-price"><span class="old-price">$40</span><span class="new-price">$30</span></span></li>
+                </ul>
+            </div>
+
+            <div class="artgallery">
+                <div class="artpiece">
+                    <img class="image" src="knife.webp" alt="Shaded lineart commission example" loading="lazy" decoding="async">
+                </div>
+                <div class="artpiece">
+                    <img class="image" src="run.webp" alt="Shaded lineart commission example" loading="lazy" decoding="async">
+                </div>
+                <div class="artpiece">
+                    <img class="image" src="furry.webp" alt="Shaded lineart commission example" loading="lazy" decoding="async">
+                </div>
+                <div class="artpiece">
+                    <img class="image" src="comm12final.webp" alt="Shaded lineart commission example" loading="lazy" decoding="async">
+                </div>
+            </div>
+
+        </div>
+
+        <div class="fullpart">
+
+            <div class="textpart">
+                <div class="name">Lineart; not shaded:
+                    <hr>
+                </div>
+                <ul>
+                    <li>Bust <span class="discounted-price"><span class="old-price">$14</span><span class="new-price">$12</span></span></li>
+                    <li>Halfbody <span class="discounted-price"><span class="old-price">$20</span><span class="new-price">$16</span></span></li>
+                    <li>Fullbody <span class="discounted-price"><span class="old-price">$25</span><span class="new-price">$20</span></span></li>
+                </ul>
+            </div>
+
+            <div class="artgallery">
+                <div class="artpiece">
+                    <img class="image" src="wifecat.webp" alt="Lineart commission example" loading="lazy" decoding="async">
+                </div>
+                <div class="artpiece">
+                    <img class="image" src="adopt 1.webp" alt="Lineart commission example" loading="lazy" decoding="async">
+                </div>
+                <div class="artpiece">
+                    <img class="image" src="comm_13.webp" alt="Lineart commission example" loading="lazy" decoding="async">
+                </div>
+            </div>
+
+        </div>
+
+        <div class="fullpart">
+
+            <div class="textpart">
+                <div class="name">Customs:</div>
+                <p class="custom-price"><span class="discounted-price"><span class="old-price">$35-$80</span><span class="new-price">$27-$65</span></span></p>
+                <div class="custom-info">
+                    Price is based on complexity:
+                    <ul>
+                        <li>Simple designs <span class="discounted-price"><span class="old-price">$35-$40</span><span class="new-price">$27-$31</span></span></li>
+                        <li>Detailed designs <span class="discounted-price"><span class="old-price">$40-$60</span><span class="new-price">$31-$47</span></span></li>
+                        <li>Complex designs <span class="discounted-price"><span class="old-price">$60-$80</span><span class="new-price">$47-$65</span></span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="artgallery">
+                <div class="artpiece">
+                    <img class="image" src="custom 1 saved.webp" alt="Custom design example" loading="lazy" decoding="async">
+                </div>
+                <div class="artpiece">
+                    <img class="image" src="adopt 2.webp" alt="Custom design example" loading="lazy" decoding="async">
+                </div>
+            </div>
+            <div style="background-color: white;">
+                <p class="custom-note">For reference sheets: first fullbody is the price of the custom, everything else corresponds to reference sheet prices.</p>
             </div>
         </div>
-    </div>
 
-    <div class="header">
-        <div><img class="normalcat"></div>
-        <div><hr></div>
+        <div class="otherpart" id="refsheet">
 
-        <div><h1 style="margin-bottom:-10px; border: 2px solid white;">1skuffy's Commissions</h1></div>
-        <div><p class="status">Commission status: <span id="open">Closed</span></p></div>
+            <div id="reftext">
+                <h2>Reference sheet</h2>
 
-        <div>
-            <a href="price.html"><button class="price">Price List</button></a>
-            <a href="TOS.html"><button class="tos">TOS</button></a>
+                <div>
+                    I charge complexity fees, meaning that complicated designs, accessories and clothing may raise the price!
+                </div>
+
+                <hr>
+
+                <ul>
+                    <li>
+                        Fullbody <span class="discounted-price"><span class="old-price">$15</span><span class="new-price">$12</span></span><br>
+                        Lighting <span class="new-price">+$6</span>
+                    </li>
+
+                    <li>
+                        Headshot <span class="discounted-price"><span class="old-price">$7</span><span class="new-price">$6</span></span><br>
+                        Lighting <span class="new-price">+$3</span>
+                    </li>
+
+                    <li>
+                        Cropped body part/s <span class="new-price">$1-$9</span>
+                    </li>
+
+                    <li>
+                        Chibi version <span class="discounted-price"><span class="old-price">$8</span><span class="new-price">$6</span></span><br>
+                        *every next chibi that uses the same base but different clothes is <span class="new-price">+$3</span>;
+                    </li>
+
+                    <li>
+                        Separate clothes and accessories <span class="price">$1-...$</span>
+                    </li>
+
+                    <li>
+                        Design choices <span class="price">$0-...$</span>
+                    </li>
+
+                    <li>
+                        Text and palette <span class="price">$0</span>
+                    </li>
+                </ul>
+
+                <hr>
+
+                I don't design the oc, but i can make tweaks to it if requested.<br>
+                if there's something that is not included on my price list, ask!
+            </div>
+
+            <div class="artgallery">
+                <div class="artpiece">
+                    <img class="image" src="refsheet.webp" alt="Reference sheet example" loading="lazy" decoding="async">
+                </div>
+            </div>
+
         </div>
 
-        <div class="contact">
-            <div><a href="https://www.deviantart.com/1skuffyy"><img class="web" src="devart.jpg"></a></div>
-            <div><a href="https://www.tumblr.com/blog/1skuffyy"><img class="web" src="tumblr.jpg"></a></div>
-            <div><a href="https://x.com/1skuffyy"><img class="web" src="x.jpg"></a></div>
-            <div><a href="https://toyhou.se/1skuffy"><img class="web" src="th.png"></a></div>
-            <div><a href="https://ko-fi.com/1skuffyy"><img class="web" src="kofi.jpg"></a></div>
+        <div class="otherpart" style="background-color: white;">
+
+            <h2>Experimental</h2>
+
+            <p style="text-align: center;">
+                In case what you're looking for doesn't fit my options, contact me and we will figure it out! I'm open to new ideas.
+            </p>
+
         </div>
+
+        <div class="homepage">
+            <a href="index.html">
+                <button class="main" aria-label="Back to homepage" type="button"></button>
+            </a>
+        </div>
+
     </div>
+
+    <div id="lightbox" class="lightbox">
+        <button id="closeLightbox" class="close-lightbox" type="button" aria-label="Close preview">&times;</button>
+        <img id="lightboxImage" src="" alt="Preview">
+    </div>
+
+    <script>
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImage = document.getElementById("lightboxImage");
+        const closeLightbox = document.getElementById("closeLightbox");
+
+        document.querySelector(".all").addEventListener("click", event => {
+            const image = event.target.closest(".image");
+
+            if (!image) return;
+
+            lightboxImage.src = image.src;
+            lightbox.style.display = "flex";
+        });
+
+        function closePreview() {
+            lightbox.style.display = "none";
+            lightboxImage.src = "";
+        }
+
+        closeLightbox.addEventListener("click", closePreview);
+
+        lightbox.addEventListener("click", event => {
+            if (event.target === lightbox) {
+                closePreview();
+            }
+        });
+
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape") {
+                closePreview();
+            }
+        });
+    </script>
 
     <script data-goatcounter="https://1skuffy.goatcounter.com/count"
             async src="//gc.zgo.at/count.js"></script>
-
 </body>
 </html>
