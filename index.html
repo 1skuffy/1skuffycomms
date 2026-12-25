@@ -72,13 +72,16 @@ body {
     text-decoration: underline;
 }
 
-/* AVATAR */
-
 .avatar {
     position: relative;
     width: 100%;
     display: flex;
     justify-content: center;
+    transition: transform 0.1s;
+}
+
+.avatar:active {
+    transform: scale(1.2);
 }
 
 .normalcat {
@@ -88,25 +91,21 @@ body {
     width: 40%;
     margin-top: 30px;
     margin-bottom: 20px;
-    transition: transform 0.1s;
     border: 1px solid;
 }
 
 .normalcat:active {
-    transform: scale(1.2);
     content: url("scream.png");
 }
 
 .santahat {
     position: absolute;
-    width: 55%;
+    width: 40%;
     top: -60px;
-    left: 22.5%;
+    left: 30%;
     z-index: 2;
     pointer-events: none;
 }
-
-/* HEADER */
 
 .header {
     z-index: 0;
