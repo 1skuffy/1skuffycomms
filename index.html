@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -16,11 +15,9 @@ body {
     forced-color-adjust: none;
     margin: 0;
     min-height: 100vh;
-
     background-image:
         linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
         url("bgmainn.png");
-
     background-repeat: no-repeat;
     background-position: center top;
     background-size: cover;
@@ -108,7 +105,7 @@ body {
 }
 
 .header {
-    z-index: 0;
+    z-index: 10;
     text-align: center;
     display: flex;
     flex-direction: column;
@@ -201,8 +198,45 @@ button:active {
     transform: scale(1.2);
 }
 
-@media (max-width: 600px) {
+.snow {
+    position: fixed;
+    top: 0;
+    width: 15%;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 5;
+    overflow: hidden;
+}
 
+.snow-left {
+    left: 0;
+}
+
+.snow-right {
+    right: 0;
+}
+
+.snowflake {
+    position: absolute;
+    top: -20px;
+    color: #ffffff;
+    -webkit-text-fill-color: #ffffff;
+    opacity: 0.8;
+    font-size: 14px;
+    animation: snowfall linear infinite;
+    text-shadow: 0 0 5px white;
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translateY(-20px) rotate(0deg);
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+@media (max-width: 600px) {
     body {
         background-size: auto 100vh;
         background-position: center top;
@@ -212,7 +246,6 @@ button:active {
         position: relative;
         left: auto;
         transform: none;
-
         width: 90%;
         max-width: 350px;
         margin: 100px auto 30px;
@@ -256,11 +289,31 @@ button:active {
     .tos {
         margin-left: 5px;
     }
+
+    .snow {
+        width: 12%;
+    }
 }
     </style>
 </head>
 
 <body>
+
+    <div class="snow snow-left">
+        <span class="snowflake" style="left:10%; animation-duration:9s; animation-delay:0s;">❄</span>
+        <span class="snowflake" style="left:40%; animation-duration:13s; animation-delay:3s;">❅</span>
+        <span class="snowflake" style="left:75%; animation-duration:11s; animation-delay:6s;">❄</span>
+        <span class="snowflake" style="left:25%; animation-duration:15s; animation-delay:2s;">❅</span>
+        <span class="snowflake" style="left:60%; animation-duration:10s; animation-delay:8s;">❄</span>
+    </div>
+
+    <div class="snow snow-right">
+        <span class="snowflake" style="left:15%; animation-duration:12s; animation-delay:1s;">❅</span>
+        <span class="snowflake" style="left:50%; animation-duration:10s; animation-delay:4s;">❄</span>
+        <span class="snowflake" style="left:80%; animation-duration:14s; animation-delay:7s;">❅</span>
+        <span class="snowflake" style="left:30%; animation-duration:9s; animation-delay:5s;">❄</span>
+        <span class="snowflake" style="left:65%; animation-duration:13s; animation-delay:9s;">❅</span>
+    </div>
 
     <div class="message">
         <div class="cloud">
