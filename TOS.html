@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light">
-    <title>Price List</title>
+    <title>Terms of Service</title>
 
     <style>
         :root {
@@ -21,7 +21,8 @@
             color-scheme: only light;
             forced-color-adjust: none;
             color: black;
-            overflow-y: hidden;
+            overflow-x: hidden;
+            overflow-y: auto;
         }
 
         body {
@@ -41,7 +42,6 @@
             align-items: center;
             width: 90%;
             max-width: 1200px;
-            box-sizing: border-box;
             margin: 5vw auto 0;
             padding: 20px;
             border: 1px solid black;
@@ -136,6 +136,7 @@
             0% {
                 transform: translateY(-30px) rotate(0deg);
             }
+
             100% {
                 transform: translateY(110vh) rotate(360deg);
             }
@@ -173,6 +174,25 @@
 
             .snow {
                 width: calc((100vw - 95%) / 2);
+            }
+
+            .snowflake {
+                font-size: 16px;
+                animation-name: snowfall-mobile;
+            }
+
+            .snowflake:nth-child(n+4) {
+                display: none;
+            }
+
+            @keyframes snowfall-mobile {
+                from {
+                    transform: translateY(-30px);
+                }
+
+                to {
+                    transform: translateY(110vh);
+                }
             }
         }
     </style>
@@ -232,15 +252,12 @@
         const elements = list.querySelectorAll("li");
 
         function updateScroll() {
-            const canScroll = dragon.style.position === "absolute";
-
-            document.documentElement.style.overflowY = canScroll ? "auto" : "hidden";
-            document.body.style.overflowY = canScroll ? "auto" : "hidden";
+            document.documentElement.style.overflowY = "auto";
+            document.body.style.overflowY = "auto";
         }
 
         function checkDragon() {
             dragon.style.visibility = "hidden";
-
             dragon.style.position = "fixed";
             dragon.style.left = "0";
             dragon.style.bottom = "0";
