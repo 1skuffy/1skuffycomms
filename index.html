@@ -68,6 +68,18 @@ body {
     text-decoration: underline;
 }
 
+.avatar {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    transition: transform 0.1s;
+}
+
+.avatar:active {
+    transform: scale(1.2);
+}
+
 .normalcat {
     content: url("44793efdb7b1676d.png");
     border-radius: 50%;
@@ -75,17 +87,24 @@ body {
     width: 40%;
     margin-top: 30px;
     margin-bottom: 20px;
-    transition: transform 0.1s;
     border: 1px solid;
 }
 
 .normalcat:active {
-    transform: scale(1.2);
     content: url("scream.png");
 }
 
+.santahat {
+    position: absolute;
+    width: 40%;
+    top: -40px;
+    left: 30%;
+    z-index: 2;
+    pointer-events: none;
+}
+
 .header {
-    z-index: 0;
+    z-index: 10;
     text-align: center;
     display: flex;
     flex-direction: column;
@@ -181,12 +200,19 @@ button:active {
 .snow {
     position: fixed;
     top: 0;
-    left: 0;
-    width: 100%;
+    width: calc((100vw - 350px) / 2);
     height: 100vh;
     pointer-events: none;
     z-index: 5;
     overflow: hidden;
+}
+
+.snow-left {
+    left: 0;
+}
+
+.snow-right {
+    right: 0;
 }
 
 .snowflake {
@@ -262,6 +288,10 @@ button:active {
         margin-left: 5px;
     }
 
+    .snow {
+        width: calc((100vw - 90%) / 2);
+    }
+
     .snowflake {
         font-size: 16px;
     }
@@ -280,6 +310,15 @@ button:active {
         <span class="snowflake" style="left:10%; animation-duration:16s; animation-delay:5s;">❅</span>
     </div>
 
+    <div class="snow snow-right">
+        <span class="snowflake" style="left:20%; animation-duration:13s; animation-delay:1s;">❅</span>
+        <span class="snowflake" style="left:70%; animation-duration:11s; animation-delay:4s;">❄</span>
+        <span class="snowflake" style="left:40%; animation-duration:15s; animation-delay:7s;">❅</span>
+        <span class="snowflake" style="left:85%; animation-duration:12s; animation-delay:2s;">❄</span>
+        <span class="snowflake" style="left:55%; animation-duration:14s; animation-delay:9s;">❅</span>
+        <span class="snowflake" style="left:10%; animation-duration:16s; animation-delay:6s;">❄</span>
+    </div>
+
     <div class="message">
         <div class="cloud">
             <div class="clouditem">
@@ -289,11 +328,20 @@ button:active {
     </div>
 
     <div class="header">
-        <div><img class="normalcat"></div>
+        <div class="avatar">
+            <img class="normalcat">
+            <img class="santahat" src="santahat.png">
+        </div>
+
         <div><hr></div>
 
-        <div><h1 style="margin-bottom:-10px; border: 2px solid white;">1skuffy's Commissions</h1></div>
-        <div><p class="status">Commission status: <span id="open">Closed</span></p></div>
+        <div>
+            <h1 style="margin-bottom:-10px; border: 2px solid white;">1skuffy's Commissions</h1>
+        </div>
+
+        <div>
+            <p class="status">Commission status: <span id="open">Closed</span></p>
+        </div>
 
         <div>
             <a href="price.html"><button class="price">Price List</button></a>
