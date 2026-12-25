@@ -43,6 +43,44 @@
             background-blend-mode: darken;
         }
 
+        .snow {
+            position: fixed;
+            top: 0;
+            width: calc((100vw - 350px) / 2);
+            height: 100vh;
+            pointer-events: none;
+            z-index: 5;
+            overflow: hidden;
+        }
+
+        .snow-left {
+            left: 0;
+        }
+
+        .snow-right {
+            right: 0;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -30px;
+            color: white;
+            -webkit-text-fill-color: white;
+            opacity: 0.85;
+            font-size: 22px;
+            animation: snowfall linear infinite;
+        }
+
+        @keyframes snowfall {
+            0% {
+                transform: translateY(-30px) rotate(0deg);
+            }
+
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
         h1 {
             background-color: rgb(189, 189, 189);
             color: black;
@@ -135,13 +173,11 @@
             font-weight: 600;
         }
 
-        /* Reference sheet prices: same size as the surrounding text, only bolder. */
         #reftext .price {
             font-size: inherit;
             font-weight: 600;
         }
 
-        /* Keep the existing horizontal-rule appearance, but make it span the flex section. */
         .fullpart > hr {
             width: 80%;
             align-self: stretch;
@@ -368,11 +404,52 @@
             .custom-price {
                 font-size: 28px;
             }
+
+            .snow {
+                width: 2.5%;
+            }
+
+            .snowflake {
+                font-size: 16px;
+                animation-name: snowfall-mobile;
+            }
+
+            .snowflake:nth-child(n+4) {
+                display: none;
+            }
+
+            @keyframes snowfall-mobile {
+                from {
+                    transform: translateY(-30px);
+                }
+
+                to {
+                    transform: translateY(110vh);
+                }
+            }
         }
     </style>
 </head>
 
 <body>
+
+    <div class="snow snow-left">
+        <span class="snowflake" style="left:15%; animation-duration:12s;">❄</span>
+        <span class="snowflake" style="left:65%; animation-duration:15s; animation-delay:3s;">❅</span>
+        <span class="snowflake" style="left:35%; animation-duration:11s; animation-delay:6s;">❄</span>
+        <span class="snowflake" style="left:80%; animation-duration:14s; animation-delay:2s;">❅</span>
+        <span class="snowflake" style="left:50%; animation-duration:13s; animation-delay:8s;">❄</span>
+        <span class="snowflake" style="left:10%; animation-duration:16s; animation-delay:5s;">❅</span>
+    </div>
+
+    <div class="snow snow-right">
+        <span class="snowflake" style="left:20%; animation-duration:13s; animation-delay:1s;">❅</span>
+        <span class="snowflake" style="left:70%; animation-duration:11s; animation-delay:4s;">❄</span>
+        <span class="snowflake" style="left:40%; animation-duration:15s; animation-delay:7s;">❅</span>
+        <span class="snowflake" style="left:85%; animation-duration:12s; animation-delay:2s;">❄</span>
+        <span class="snowflake" style="left:55%; animation-duration:14s; animation-delay:9s;">❅</span>
+        <span class="snowflake" style="left:10%; animation-duration:16s; animation-delay:6s;">❄</span>
+    </div>
 
     <h1>PRICE LIST</h1>
 
@@ -391,7 +468,8 @@
 
             <div class="textpart">
                 <div class="name">Lineless (rendered):
-                                <hr></div>
+                    <hr>
+                </div>
 
                 <ul>
                     <li>Bust <span class="price">$35</span></li>
@@ -424,7 +502,8 @@
 
             <div class="textpart">
                 <div class="name">Lineart; shaded:
-                                <hr></div>
+                    <hr>
+                </div>
                 <ul>
                     <li>Bust <span class="price">$20</span></li>
                     <li>Halfbody <span class="price">$30</span></li>
@@ -453,7 +532,8 @@
 
             <div class="textpart">
                 <div class="name">Lineart; not shaded:
-                                <hr></div>
+                    <hr>
+                </div>
                 <ul>
                     <li>Bust <span class="price">$14</span></li>
                     <li>Halfbody <span class="price">$20</span></li>
@@ -470,7 +550,7 @@
                 </div>
                 <div class="artpiece">
                     <img class="image" src="comm_13.webp" alt="Lineart commission example" loading="lazy" decoding="async">
-            </div>
+                </div>
             </div>
 
         </div>
@@ -487,7 +567,6 @@
                         <li>Detailed designs <span class="price">$40-$60</span></li>
                         <li>Complex designs <span class="price">$60-$80</span></li>
                     </ul>
-                   
                 </div>
             </div>
 
@@ -499,9 +578,9 @@
                     <img class="image" src="adopt 2.webp" alt="Custom design example" loading="lazy" decoding="async">
                 </div>
             </div>
-<div style="background-color: white;">
-            <p class="custom-note">For reference sheets: first fullbody is the price of the custom, everything else corresponds to reference sheet prices.</p>
-</div>
+            <div style="background-color: white;">
+                <p class="custom-note">For reference sheets: first fullbody is the price of the custom, everything else corresponds to reference sheet prices.</p>
+            </div>
         </div>
 
         <div class="otherpart" id="refsheet">
