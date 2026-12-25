@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light">
-    <title>Terms of Service</title>
+    <title>Price List</title>
 
     <style>
         :root {
@@ -21,8 +22,7 @@
             color-scheme: only light;
             forced-color-adjust: none;
             color: black;
-            overflow-x: hidden;
-            overflow-y: auto;
+            overflow-y: hidden;
         }
 
         body {
@@ -42,6 +42,7 @@
             align-items: center;
             width: 90%;
             max-width: 1200px;
+            box-sizing: border-box;
             margin: 5vw auto 0;
             padding: 20px;
             border: 1px solid black;
@@ -63,12 +64,12 @@
         }
 
         .last-updated {
-            align-self: flex-end;
-            color: gray;
-            font-size: 12px;
-            font-weight: normal;
-            margin-top: 10px;
-        }
+    align-self: flex-end;
+    color: gray;
+    font-size: 12px;
+    font-weight: normal;
+    margin-top: 10px;
+}
 
         button {
             background-color: rgb(0, 0, 0);
@@ -103,120 +104,10 @@
             pointer-events: none;
             visibility: hidden;
         }
-
-        .snow {
-            position: fixed;
-            top: 0;
-            width: calc((100vw - 350px) / 2);
-            height: 100vh;
-            pointer-events: none;
-            z-index: 5;
-            overflow: hidden;
-        }
-
-        .snow-left {
-            left: 0;
-        }
-
-        .snow-right {
-            right: 0;
-        }
-
-        .snowflake {
-            position: absolute;
-            top: -30px;
-            color: white;
-            -webkit-text-fill-color: white;
-            opacity: 0.85;
-            font-size: 22px;
-            animation: snowfall linear infinite;
-        }
-
-        @keyframes snowfall {
-            0% {
-                transform: translateY(-30px) rotate(0deg);
-            }
-
-            100% {
-                transform: translateY(110vh) rotate(360deg);
-            }
-        }
-
-        @media (max-width: 600px) {
-            body {
-                background-position: center -150px;
-                background-size: cover;
-            }
-
-            .text {
-                width: 95%;
-                margin: 5vw auto 0;
-                padding: 15px 10px;
-            }
-
-            h1 {
-                font-size: 20px;
-                text-align: center;
-            }
-
-            ul {
-                font-size: 15px;
-                padding-left: 25px;
-            }
-
-            button {
-                margin-top: 25px;
-            }
-
-            #dragon {
-                width: min(65vw, 300px);
-            }
-
-            .snow {
-                width: calc((100vw - 95%) / 2);
-            }
-
-            .snowflake {
-                font-size: 16px;
-                animation-name: snowfall-mobile;
-            }
-
-            .snowflake:nth-child(n+4) {
-                display: none;
-            }
-
-            @keyframes snowfall-mobile {
-                from {
-                    transform: translateY(-30px);
-                }
-
-                to {
-                    transform: translateY(110vh);
-                }
-            }
-        }
     </style>
 </head>
 
 <body>
-    <div class="snow snow-left">
-        <span class="snowflake" style="left:15%; animation-duration:12s;">❄</span>
-        <span class="snowflake" style="left:65%; animation-duration:15s; animation-delay:3s;">❅</span>
-        <span class="snowflake" style="left:35%; animation-duration:11s; animation-delay:6s;">❄</span>
-        <span class="snowflake" style="left:80%; animation-duration:14s; animation-delay:2s;">❅</span>
-        <span class="snowflake" style="left:50%; animation-duration:13s; animation-delay:8s;">❄</span>
-        <span class="snowflake" style="left:10%; animation-duration:16s; animation-delay:5s;">❅</span>
-    </div>
-
-    <div class="snow snow-right">
-        <span class="snowflake" style="left:20%; animation-duration:13s; animation-delay:1s;">❅</span>
-        <span class="snowflake" style="left:70%; animation-duration:11s; animation-delay:4s;">❄</span>
-        <span class="snowflake" style="left:40%; animation-duration:15s; animation-delay:7s;">❅</span>
-        <span class="snowflake" style="left:85%; animation-duration:12s; animation-delay:2s;">❄</span>
-        <span class="snowflake" style="left:55%; animation-duration:14s; animation-delay:9s;">❅</span>
-        <span class="snowflake" style="left:10%; animation-duration:16s; animation-delay:6s;">❄</span>
-    </div>
-
     <div class="text">
         <h1>By commissioning me, you agree to my Terms of Service.</h1>
         <hr width="50%">
@@ -237,10 +128,9 @@
         <div>
             <a href="index.html"><button class="main">Homepage</button></a>
         </div>
-
-        <div class="last-updated">
-            Last updated: November 15, 2026
-        </div>
+                <div class="last-updated">
+    Last updated: November 15, 2026
+</div>
     </div>
 
     <img src="dragon.png" id="dragon" alt="">
@@ -252,12 +142,15 @@
         const elements = list.querySelectorAll("li");
 
         function updateScroll() {
-            document.documentElement.style.overflowY = "auto";
-            document.body.style.overflowY = "auto";
+            const canScroll = dragon.style.position === "absolute";
+
+            document.documentElement.style.overflowY = canScroll ? "auto" : "hidden";
+            document.body.style.overflowY = canScroll ? "auto" : "hidden";
         }
 
         function checkDragon() {
             dragon.style.visibility = "hidden";
+
             dragon.style.position = "fixed";
             dragon.style.left = "0";
             dragon.style.bottom = "0";
