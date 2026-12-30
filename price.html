@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -48,7 +49,7 @@
             width: calc((100vw - 350px) / 2);
             height: 100vh;
             pointer-events: none;
-            z-index: 1;
+            z-index: 5;
             overflow: hidden;
         }
 
@@ -170,25 +171,6 @@
         .price {
             font-size: 22px;
             font-weight: 600;
-        }
-
-        .discounted-price {
-            display: inline-flex;
-            align-items: baseline;
-            gap: 8px;
-            white-space: nowrap;
-        }
-
-        .old-price {
-            color: #555;
-            text-decoration: line-through;
-            text-decoration-thickness: 1.5px;
-        }
-
-        .new-price {
-            color: #a32626;
-            font-size: 1.12em;
-            font-weight: 700;
         }
 
         #reftext .price {
@@ -490,9 +472,9 @@
                 </div>
 
                 <ul>
-                    <li>Bust <span class="discounted-price"><span class="old-price">$35</span><span class="new-price">$25</span></span></li>
-                    <li>Halfbody <span class="discounted-price"><span class="old-price">$55</span><span class="new-price">$40</span></span></li>
-                    <li>Fullbody <span class="discounted-price"><span class="old-price">$70</span><span class="new-price">$56</span></span></li>
+                    <li>Bust <span class="price">$35</span></li>
+                    <li>Halfbody <span class="price">$55</span></li>
+                    <li>Fullbody <span class="price">$70</span></li>
                 </ul>
             </div>
 
@@ -523,14 +505,14 @@
                     <hr>
                 </div>
                 <ul>
-                    <li>Bust <span class="discounted-price"><span class="old-price">$20</span><span class="new-price">$16</span></span></li>
-                    <li>Halfbody <span class="discounted-price"><span class="old-price">$30</span><span class="new-price">$23</span></span></li>
-                    <li>Fullbody <span class="discounted-price"><span class="old-price">$40</span><span class="new-price">$30</span></span></li>
+                    <li>Bust <span class="price">$20</span></li>
+                    <li>Halfbody <span class="price">$30</span></li>
+                    <li>Fullbody <span class="price">$40</span></li>
                 </ul>
             </div>
 
             <div class="artgallery">
-               <div class="artpiece">
+                 <div class="artpiece">
                     <img class="image" src="comm 15.webp" alt="Shaded lineart commission example" loading="lazy" decoding="async">
                 </div>
                 <div class="artpiece">
@@ -542,10 +524,9 @@
                 <div class="artpiece">
                     <img class="image" src="comm12final.webp" alt="Shaded lineart commission example" loading="lazy" decoding="async">
                 </div>
-                 <div class="artpiece">
+                  <div class="artpiece">
                     <img class="image" src="knife.webp" alt="Shaded lineart commission example" loading="lazy" decoding="async">
                 </div>
-
             </div>
 
         </div>
@@ -557,9 +538,9 @@
                     <hr>
                 </div>
                 <ul>
-                    <li>Bust <span class="discounted-price"><span class="old-price">$14</span><span class="new-price">$12</span></span></li>
-                    <li>Halfbody <span class="discounted-price"><span class="old-price">$20</span><span class="new-price">$16</span></span></li>
-                    <li>Fullbody <span class="discounted-price"><span class="old-price">$25</span><span class="new-price">$20</span></span></li>
+                    <li>Bust <span class="price">$14</span></li>
+                    <li>Halfbody <span class="price">$20</span></li>
+                    <li>Fullbody <span class="price">$25</span></li>
                 </ul>
             </div>
 
@@ -581,13 +562,13 @@
 
             <div class="textpart">
                 <div class="name">Customs:</div>
-                <p class="custom-price"><span class="discounted-price"><span class="old-price">$35-$80</span><span class="new-price">$27-$65</span></span></p>
+                <p class="custom-price">$35-$80</p>
                 <div class="custom-info">
                     Price is based on complexity:
                     <ul>
-                        <li>Simple designs <span class="discounted-price"><span class="old-price">$35-$40</span><span class="new-price">$27-$31</span></span></li>
-                        <li>Detailed designs <span class="discounted-price"><span class="old-price">$40-$60</span><span class="new-price">$31-$47</span></span></li>
-                        <li>Complex designs <span class="discounted-price"><span class="old-price">$60-$80</span><span class="new-price">$47-$65</span></span></li>
+                        <li>Simple designs <span class="price">$35-$40</span></li>
+                        <li>Detailed designs <span class="price">$40-$60</span></li>
+                        <li>Complex designs <span class="price">$60-$80</span></li>
                     </ul>
                 </div>
             </div>
@@ -618,22 +599,22 @@
 
                 <ul>
                     <li>
-                        Fullbody <span class="discounted-price"><span class="old-price">$15</span><span class="new-price">$12</span></span><br>
-                        Lighting <span class="new-price">+$6</span>
+                        Fullbody <span class="price">$15</span><br>
+                        Lighting <span class="price">+$7</span>
                     </li>
 
                     <li>
-                        Headshot <span class="discounted-price"><span class="old-price">$7</span><span class="new-price">$6</span></span><br>
-                        Lighting <span class="new-price">+$3</span>
+                        Headshot <span class="price">$7</span><br>
+                        Lighting <span class="price">+$3</span>
                     </li>
 
                     <li>
-                        Cropped body part/s <span class="new-price">$1-$9</span>
+                        Cropped body part/s <span class="price">$1-$10</span>
                     </li>
 
                     <li>
-                        Chibi version <span class="discounted-price"><span class="old-price">$8</span><span class="new-price">$6</span></span><br>
-                        *every next chibi that uses the same base but different clothes is <span class="new-price">+$3</span>;
+                        Chibi version <span class="price">$8</span><br>
+                        *every next chibi that uses the same base but different clothes is <span class="price">+$4</span>;
                     </li>
 
                     <li>
